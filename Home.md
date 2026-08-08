@@ -30,7 +30,7 @@ flowchart LR
   AbstractFinding --> PositivePractice
 ```
 
-A typical lifecycle starts with an [[Organization]], its [[Person|people]] and [[AuditSite|sites]]. An [[AuditCycle]] groups one or more [[Audit|audits]]. Each audit is described by participants, statements, a summary, and an approved [[AuditPlan]]. The plan schedules [[AuditActivity|activities]], where requirements, documents, evidence, and findings are recorded.
+A typical lifecycle starts with an [[Organization]], its [[people|Person]] and [[sites|AuditSite]]. An [[AuditCycle]] groups one or more [[audits|Audit]]. Each audit is described by participants, statements, a summary, and an approved [[AuditPlan]]. The plan schedules [[activities|AuditActivity]], where requirements, documents, evidence, and findings are recorded.
 
 ## Core domain classes
 
