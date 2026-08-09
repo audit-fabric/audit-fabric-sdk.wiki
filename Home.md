@@ -4,14 +4,36 @@ Audit Fabric is an open, vendor-neutral contract for representing, exchanging, p
 
 The canonical model is OpenAPI 3.1. The SDK publishes matching Java interfaces and dependency-free TypeScript types so organizations, auditors, certification bodies, regulators, reporting tools, analytics platforms, archives, and AI systems can exchange the same concepts.
 
+## ISO 19011:2026 alignment
+
+The core contract uses ISO 19011:2026 as its semantic baseline for audit records while remaining
+applicable to management-system, supplier, regulatory, financial, security, and other audit
+domains. The alignment applies to the core model as a whole; documents do not opt into it through a
+separate profile flag.
+
+Audit Fabric represents records that support an ISO 19011-aligned audit process. A document that is
+valid against the schemas does not, by itself, prove that an audit was conducted in accordance with
+ISO 19011. Professional behaviour, judgement, competence, and process execution cannot be
+established solely by a data contract.
+
+The model follows the standard's distinction between managing an audit programme and conducting an
+individual audit. Programme objectives and scope are recorded independently from the more specific
+objectives and scope of each audit. Risks, opportunities, resources, subjects, and audits link to
+the programme through identifiers on the child records.
+
 ## How the concepts fit together
 
 ```mermaid
 flowchart LR
   Organization --> Person
   Organization --> AuditSite
-  Organization --> AuditCycle
-  AuditCycle --> Audit
+  Organization --> AuditProgramme
+  Person --> AuditProgramme
+  AuditProgramme --> AuditProgrammeSubject
+  AuditProgramme --> AuditRisk
+  AuditProgramme --> AuditResource
+  AuditProgramme --> AuditStatement
+  AuditProgramme --> Audit
   Audit --> AuditParticipant
   Person --> AuditParticipant
   Audit --> AuditStatement
@@ -30,7 +52,7 @@ flowchart LR
   AbstractFinding --> PositivePractice
 ```
 
-A typical lifecycle starts with an [[Organization]], its [[people|Person]] and [[sites|AuditSite]]. An [[AuditCycle]] groups one or more [[audits|Audit]]. Each audit is described by participants, statements, a summary, and an approved [[AuditPlan]]. The plan schedules [[activities|AuditActivity]], where requirements, documents, evidence, and findings are recorded.
+A typical lifecycle starts with an [[Organization]], its [[people|Person]] and [[sites|AuditSite]]. An [[AuditProgramme]] manages the context for zero or more [[audits|Audit]], although an audit may also be standalone. Programme subjects, statements, risks, opportunities, and resources carry references to their programme; the programme does not embed collections. Each audit is described by participants, statements, a summary, and an approved [[AuditPlan]]. The plan schedules [[activities|AuditActivity]], where requirements, documents, evidence, and findings are recorded.
 
 ## Core domain classes
 
@@ -43,7 +65,10 @@ A typical lifecycle starts with an [[Organization]], its [[people|Person]] and [
 
 ### Audit lifecycle
 
-- [[AuditCycle]] — contractual or organizational period containing audits
+- [[AuditProgramme]] — managed arrangement established to achieve audit programme objectives
+- [[AuditProgrammeSubject]] — organization, registry, site, process, system, or other subject covered by a programme
+- [[AuditRisk]] — risk or opportunity that can affect a programme and its objectives
+- [[AuditResource]] — personnel, time, finance, technology, expertise, facilities, or other programme resources
 - [[Audit]] — audit performed for an organization
 - [[AuditStatement]] — categorized scope, objective, note, result, or other statement
 - [[AuditSummary]] — aggregated finding counts and conclusions
