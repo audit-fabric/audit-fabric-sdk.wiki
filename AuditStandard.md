@@ -11,9 +11,9 @@ This is a core Audit Fabric domain class. It is part of the vendor-neutral contr
 | Field | Type | Required | Defined by | Explanation |
 |---|---|:---:|---|---|
 | `id` | integer (int32) | Yes | [[AuditStandard]] | Unique identifier of the audit standard. |
-| `code` | string | Yes | [[AuditStandard]] | Recognized code or abbreviation of the standard. |
-| `title` | string | Yes | [[AuditStandard]] | Official or commonly used title of the standard. |
-| `version` | string | Yes | [[AuditStandard]] | Edition, revision, or publication year of the standard. |
+| `standardCode` | string | Yes | [[AuditStandard]] | Recognized code or abbreviation of the standard. |
+| `standardTitle` | string | Yes | [[AuditStandard]] | Official or commonly used title of the standard. |
+| `standardEdition` | string | Yes | [[AuditStandard]] | Edition, revision, or publication year of the standard. |
 
 ## Contract notes
 
